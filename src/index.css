@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ink font-body text-ink antialiased;
+  }
+
+  ::selection {
+    background: #f8d419;
+    color: #093e31;
+  }
+}
+
+@layer components {
+  /* Outer green frame: the dark-green body shows ~7px around the rounded page. */
+  .page-frame {
+    @apply min-h-screen bg-ink;
+    padding: 7px;
+  }
+
+  .page-shell {
+    @apply relative overflow-hidden bg-cream;
+    border-radius: 38px;
+  }
+
+  /* Stacked rounded sections: each section rounds its top corners and overlaps
+     the previous one so the previous section's color shows in the corner notches. */
+  .stack-section {
+    @apply relative;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+  }
+
+  .stack-section + .stack-section {
+    margin-top: -40px;
+  }
+
+  .shell-pad {
+    @apply mx-auto w-full max-w-shell px-6 md:px-10 lg:px-14;
+  }
+
+  .nav-pill {
+    @apply inline-flex items-center justify-center rounded-pill bg-white px-5 py-2.5 font-body text-[15px] font-medium text-ink transition-colors duration-200 hover:bg-gold;
+  }
+
+  .eyebrow {
+    @apply font-body text-sm font-semibold uppercase tracking-[0.16em];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .display-tight {
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+  }
+  .cond-tight {
+    letter-spacing: 0.005em;
+    line-height: 0.9;
+  }
+  /* subtle film grain used on the deep-green sections */
+  .grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
